@@ -220,8 +220,8 @@ class ReportGenerator:
             "ReportTitle",
             parent=styles["Heading1"],
             fontName="Helvetica-Bold",
-            fontSize=18,
-            leading=22,
+            fontSize=16,
+            leading=20,
             textColor=PRIMARY_COLOR,
             spaceAfter=4,
         )
@@ -230,21 +230,21 @@ class ReportGenerator:
             "ReportSubtitle",
             parent=styles["Normal"],
             fontName="Helvetica",
-            fontSize=10,
-            leading=14,
+            fontSize=8.5,
+            leading=12.5,
             textColor=TEXT_MUTED,
-            spaceAfter=12,
+            spaceAfter=10,
         )
 
         section_heading = ParagraphStyle(
             "SectionHeading",
             parent=styles["Heading2"],
             fontName="Helvetica-Bold",
-            fontSize=12,
-            leading=16,
+            fontSize=11,
+            leading=15,
             textColor=PRIMARY_COLOR,
             spaceBefore=12,
-            spaceAfter=6,
+            spaceAfter=5,
         )
 
         cell_text = ParagraphStyle(
@@ -252,14 +252,15 @@ class ReportGenerator:
             parent=styles["Normal"],
             fontName="Helvetica",
             fontSize=8,
-            leading=11,
-            textColor=colors.HexColor("#1E293B"),
+            leading=11.5,
+            textColor=colors.HexColor("#0F172A"),
         )
 
         cell_bold = ParagraphStyle(
             "CellBold",
             parent=cell_text,
             fontName="Helvetica-Bold",
+            textColor=colors.HexColor("#0F172A"),
         )
 
         story = []

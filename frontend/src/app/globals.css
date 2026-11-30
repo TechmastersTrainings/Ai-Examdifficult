@@ -7,9 +7,9 @@
    ============================================================================== */
 
 :root {
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Typography System */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
   /* Surfaces & Canvas (White & Crisp Grey) */
   --bg-app: #F8FAFC;             /* Clean cool-grey page surface */
@@ -117,9 +117,11 @@ html, body {
   color: var(--text-main);
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 /* Subtle architectural page watermark pattern */
@@ -130,21 +132,66 @@ body {
   background-attachment: fixed;
 }
 
-/* Typography Hierarchy */
+/* Typography Hierarchy - Editorial Academic Luxury */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-main);
+  font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-h1 { font-size: 1.875rem; }
-h2 { font-size: 1.35rem; }
-h3 { font-size: 1.1rem; }
-h4 { font-size: 0.95rem; }
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
 
 p {
   color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Tabular figures for all numerical, quantitative, and metric outputs */
+.kpi-val,
+.stat-value,
+.metric-val,
+.tabular-nums,
+.table-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.02em;
+}
+
+/* Monospace & Technical Identifiers */
+code, pre, kbd, samp, .font-mono, .code-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 a {
@@ -221,10 +268,11 @@ a:hover {
 }
 
 .brand-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.032em;
   color: var(--text-main);
+  line-height: 1.2;
 }
 
 .brand-title-accent {
@@ -232,10 +280,12 @@ a:hover {
 }
 
 .brand-subtitle {
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--text-secondary);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .navbar-nav {
@@ -248,10 +298,11 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.8rem;
   border-radius: var(--radius-sm);
-  font-size: 0.825rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-secondary);
   background: transparent;
   border: 1px solid transparent;
@@ -460,16 +511,16 @@ a:hover {
 }
 
 .kpi-label {
-  font-size: 0.775rem;
-  font-weight: 600;
+  font-size: 0.725rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.055em;
   color: var(--text-secondary);
 }
 
 .kpi-icon-wrap {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-sage);
   color: var(--brand-primary);
@@ -479,16 +530,20 @@ a:hover {
 }
 
 .kpi-val {
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--text-main);
   line-height: 1.1;
   margin-bottom: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
 }
 
 .kpi-sub {
   font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--text-muted);
 }
 
@@ -501,9 +556,10 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.55rem 1rem;
-  font-size: 0.825rem;
+  padding: 0.525rem 0.95rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -596,6 +652,7 @@ a:hover {
   display: block;
   font-size: 0.775rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--text-main);
   margin-bottom: 0.35rem;
 }
@@ -605,8 +662,9 @@ a:hover {
 .form-textarea {
   width: 100%;
   padding: 0.55rem 0.75rem;
-  font-size: 0.825rem;
+  font-size: 0.835rem;
   font-family: inherit;
+  letter-spacing: -0.005em;
   color: var(--text-main);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -641,10 +699,11 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.55rem;
   border-radius: var(--radius-xs);
-  font-size: 0.725rem;
+  font-size: 0.715rem;
   font-weight: 600;
+  letter-spacing: 0.015em;
   line-height: 1.2;
 }
 
@@ -699,8 +758,8 @@ a:hover {
 .badge-bloom {
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
 }
 
 .badge-bloom-remember {
@@ -743,8 +802,8 @@ a:hover {
 .badge-diff {
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
 }
 
 .badge-diff-easy {
@@ -789,10 +848,10 @@ a:hover {
   padding: 0.75rem 1rem;
   background-color: #FAF9F5;
   color: var(--text-secondary);
-  font-size: 0.725rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.055em;
   border-bottom: 1px solid var(--border-light);
   white-space: nowrap;
 }
@@ -802,6 +861,9 @@ a:hover {
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-main);
   vertical-align: middle;
+  font-size: 0.825rem;
+  letter-spacing: -0.005em;
+  line-height: 1.45;
 }
 
 .academic-table tbody tr:last-child td {
