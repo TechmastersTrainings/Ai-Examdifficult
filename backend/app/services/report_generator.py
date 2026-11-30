@@ -266,7 +266,7 @@ class ReportGenerator:
         analytics = compute_paper_analytics(paper)
 
         # 1. Header & Title Block
-        story.append(Paragraph("EXAMINATION DIFFICULTY & COGNITIVE LEVEL AUDIT REPORT", title_style))
+        story.append(Paragraph("AI BASED AUTOMATIC QUESTION PAPER DIFFICULTY ANALYSER", title_style))
         owner_name = f"{paper.owner.full_name} ({paper.owner.email})" if paper.owner else "N/A"
         date_str = datetime.utcnow().strftime("%B %d, %Y - %H:%M UTC")
         story.append(
