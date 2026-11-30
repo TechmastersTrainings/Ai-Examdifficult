@@ -9,8 +9,16 @@ import {
   ResearchMetrics,
 } from "../types";
 
-const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
-const API_BASE_URL = RAW_API_URL.replace(/\/+$/, "");
+const resolveApiBaseUrl = (): string => {
+  let url = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1").trim().replace(/\/+$/, "");
+  // Ensure the /api/v1 prefix is present if only the root backend domain was configured
+  if (url && !url.endsWith("/api/v1")) {
+    url = `${url}/api/v1`;
+  }
+  return url;
+};
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 class ApiService {
   private getToken(): string | null {

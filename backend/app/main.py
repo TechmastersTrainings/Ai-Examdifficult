@@ -63,6 +63,8 @@ app.add_middleware(
 
 # Mount API Routers
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
+# Fallback alias: mount without prefix so direct root calls (e.g. /auth/register, /auth/login) succeed
+app.include_router(api_router)
 
 
 
